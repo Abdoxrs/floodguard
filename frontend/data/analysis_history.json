@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1797206753749,
+    "timestamp": "2026-12-14 02:05",
+    "location": "Paris, France (48.8592, 2.3682)",
+    "lat": 48.85920792419612,
+    "lng": 2.3681920472114197,
+    "rainfall_mm": 100.0,
+    "risk_percentage": 51.5,
+    "risk_level": "Moderate",
+    "zonage": null
+  },
+  {
+    "id": 1797205181990,
+    "timestamp": "2026-12-14 01:39",
+    "location": "Bercy",
+    "lat": 48.8365,
+    "lng": 2.382,
+    "rainfall_mm": 100.0,
+    "risk_percentage": 71.5,
+    "risk_level": "High",
+    "zonage": "BS"
+  }
+]

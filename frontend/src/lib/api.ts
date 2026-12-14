@@ -2,11 +2,11 @@ import type { FeatureCollection, Polygon, MultiPolygon } from "geojson";
 
 /**
  * Typed client for the FloodGuard FastAPI backend.
- * Base URL can be overridden with NEXT_PUBLIC_API_URL (defaults to localhost:8000).
+ * Base URL can be overridden with NEXT_PUBLIC_API_URL (defaults to relative /api/... paths).
  */
 
 export const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ?? "http://localhost:8000";
+  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ?? "";
 
 export type RiskLevel = "Low" | "Moderate" | "High";
 
