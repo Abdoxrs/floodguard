@@ -11,20 +11,22 @@ import re
 import time
 import urllib.parse
 import urllib.request
+from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from pydantic import BaseModel, Field
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(BASE_DIR, "..", "data")
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR.parent / "data"
 
-PPRI_FILE = os.path.join(DATA_DIR, "ppri_inondations_paris.geojson")
-PLUVIAL_FILE = os.path.join(DATA_DIR, "zonage_pluvial_paris.geojson")
-RAINFALL_FILE = os.path.join(DATA_DIR, "paris_rainfall_daily.csv")
-SEINE_FILE = os.path.join(DATA_DIR, "seine_austerlitz_daily.csv")
-HISTORY_FILE = os.path.join(DATA_DIR, "analysis_history.json")
+PPRI_FILE = str(DATA_DIR / "ppri_inondations_paris.geojson")
+PLUVIAL_FILE = str(DATA_DIR / "zonage_pluvial_paris.geojson")
+RAINFALL_FILE = str(DATA_DIR / "paris_rainfall_daily.csv")
+SEINE_FILE = str(DATA_DIR / "seine_austerlitz_daily.csv")
+HISTORY_FILE = str(DATA_DIR / "analysis_history.json")
 
 PARIS_BBOX = {
     "lon_min": 2.224,
@@ -491,6 +493,8 @@ app = FastAPI(title="FloodGuard API", version="1.2.0")
 
 cors_raw = os.getenv("CORS_ORIGINS", "http://localhost:3000")
 cors_origins = [o.strip() for o in cors_raw.split(",") if o.strip()]
+
+app.add_middleware(GZipMiddleware, minimum_size=1000)
 
 app.add_middleware(
     CORSMiddleware,
